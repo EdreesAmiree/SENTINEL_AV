@@ -141,8 +141,8 @@ Open **Visual Studio 2026 Developer Command Prompt**.
 Clone the repository:
 
 ```cmd
-git clone https://github.com/YOUR_USERNAME/SENTINEL.git
-cd SENTINEL
+git clone https://github.com/EdreesAmiree/SENTINEL_AV.git
+cd SENTINEL_AV
 ```
 
 Configure the project:
@@ -238,7 +238,7 @@ SENTINEL is designed to perform local monitoring without cloud reputation servic
 ## Project Structure
 
 ```text
-SENTINEL/
+SENTINEL_AV/
 ├── config/
 ├── docs/
 │   ├── screenshots/
