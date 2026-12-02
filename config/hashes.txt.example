@@ -1,0 +1,22 @@
+# SENTINEL local signature database
+#
+# Format, one entry per line:
+#   <sha256-lowercase-hex> <TAB> <verdict> <TAB> <name>
+#
+# Lines starting with '#' are ignored. This file is read by the File Scanner and by
+# "known malicious file hashes" checks. It is NOT a substitute for a real engine:
+# a clean result means "no local match", nothing more.
+#
+# SENTINEL ships no malware samples. To populate the list, add hashes you have
+# verified yourself (for example from your own isolated lab analysis).
+#
+# The single entry below is the EICAR antivirus test file, the industry-standard
+# harmless test string. Its hash is published openly and is safe to keep: create a
+# file containing exactly
+#
+#   X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*
+#
+# (no trailing newline) and scan it to confirm the local-hash path works.
+# Note: Microsoft Defender will quarantine that file on sight - that is expected.
+#
+275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f	EICAR	test	EICAR-standard-antivirus-test-file

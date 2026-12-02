@@ -1,0 +1,51 @@
+#include <winver.h>
+
+IDI_SENTINEL ICON "sentinel.ico"
+
+/* ---------------------------------------------------------------------------
+   THE application manifest. This is the ONLY embedded manifest in the binary.
+   Type 24 == RT_MANIFEST, name 1 == CREATEPROCESS_MANIFEST_RESOURCE_ID,
+   language 0x0409 (the resource compiler default).
+
+   It carries the requested execution level (asInvoker), the ComCtl32 v6
+   dependency, DPI awareness, longPathAware/activeCodePage and the supportedOS
+   list - i.e. everything the app needs to look and behave correctly.
+
+   Consequence: the MSVC linker must NOT generate a second manifest resource, or
+   cvtres aborts the link with
+       CVTRES : fatal error CVT1100: duplicate resource. type: MANIFEST, name: 1
+       LINK   : fatal error LNK1123: failure during conversion to COFF
+   That is why CMakeLists.txt passes /MANIFEST:NO for MSVC (see the comment
+   there), and why that target must stay the single owner of this resource.
+   --------------------------------------------------------------------------- */
+1 24 "sentinel.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEFLAGSMASK   0x3fL
+FILEFLAGS       0x0L
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName",      "SENTINEL Project"
+            VALUE "FileDescription",  "SENTINEL - Security and Emergency Defense"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "SENTINEL"
+            VALUE "LegalCopyright",   "Provided as-is for defensive security use"
+            VALUE "OriginalFilename", "SENTINEL.exe"
+            VALUE "ProductName",      "SENTINEL"
+            VALUE "ProductVersion",   "1.0.0.0"
+            VALUE "Comments",         "Native Win32 security monitor. Not a registered antivirus."
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
